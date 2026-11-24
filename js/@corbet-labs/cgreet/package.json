@@ -46,7 +46,7 @@
     "build": "bun ./scripts/build.mjs"
   },
   "devDependencies": {
-    "@types/node": "25.8.0",
+    "@types/node": "25.9.9",
     "typescript": "6.0.3"
   },
   "module": "./dist/index.js",
