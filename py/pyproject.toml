@@ -15,9 +15,9 @@ classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS In
 
 
 [project.urls]
-Homepage = "https://github.com/corbet-foss/cgreet#readme"
-Repository = "https://github.com/corbet-foss/cgreet"
-Issues = "https://github.com/corbet-foss/cgreet/issues"
+Homepage = "https://git.corbet.ch/corbet-libre/cgreet"
+Repository = "https://git.corbet.ch/corbet-libre/cgreet"
+Issues = "https://git.corbet.ch/corbet-libre/cgreet/issues"
 
 [project.scripts]
 cgreet = "cgreet.__main__:main"

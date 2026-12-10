@@ -47,8 +47,6 @@ For an isolated CLI environment, use `pipx install cgreet==0.3.1` or
 
 The wheel contains no native extensions and is platform independent. Release
 evidence records the Python version and operating system actually exercised.
-Verified wheels and source distributions are also attached to the
-[GitHub release](https://github.com/corbet-foss/cgreet/releases/tag/v0.3.1).
 
 ## JSR
 

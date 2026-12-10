@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/corbet-foss/cgreet.git",
+    "url": "git+https://git.corbet.ch/corbet-libre/cgreet.git",
     "directory": "js/@corbet-labs/cgreet"
   },
   "type": "module",
@@ -56,9 +56,9 @@
   "engines": {
     "node": ">=20"
   },
-  "homepage": "https://github.com/corbet-foss/cgreet#readme",
+  "homepage": "https://git.corbet.ch/corbet-libre/cgreet",
   "bugs": {
-    "url": "https://github.com/corbet-foss/cgreet/issues"
+    "url": "https://git.corbet.ch/corbet-libre/cgreet/issues"
   },
   "keywords": [
     "i18n",
