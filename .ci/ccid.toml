@@ -93,11 +93,16 @@ registries = ["crates", "npm", "pypi"]
 build = ["pack"]
 notes = "CHANGELOG.md"
 
+[checks.lockfile]
+kind = "commands"
+commands = [["git", "ls-files", "--error-unmatch", "Cargo.lock"]]
+cache = false
+
 [render]
 render_schema = 3
 [jobs.verify]
 scheduler = "forgejo"
 runs_on = "linux"
-checks = ["verify", "published-npm", "published-python"]
+checks = ["lockfile", "verify", "published-npm", "published-python"]
 workflow = "ci"
 command = ["bash", ".ci/run-cached.sh"]
