@@ -55,10 +55,12 @@ kind = "commands"
 commands = [["python3", ".ci/check.py", "typst-preview"]]
 
 [checks.published-npm]
+cache = false  # run fresh, as the job script did (`ccid check`)
 kind = "commands"
 commands = [["python3", ".ci/check.py", "published-npm"]]
 
 [checks.published-python]
+cache = false  # run fresh, as the job script did (`ccid check`)
 kind = "commands"
 commands = [["python3", ".ci/check.py", "published-python"]]
 
@@ -98,6 +100,14 @@ kind = "commands"
 commands = [["git", "ls-files", "--error-unmatch", "Cargo.lock"]]
 cache = false
 
+# The job's persistent environment, set up by ccid (moon and proto always). Two runs of this repository run at the same time.
+[runtime]
+tools = ["nodejs_24", "bun", "deno", "uv", "python3"]
+install_root = true
+state_env = { YARN_CACHE_FOLDER = "yarn-cache" }
+
+[toolchain]
+
 [render]
 render_schema = 3
 [jobs.verify]
@@ -105,4 +115,5 @@ scheduler = "forgejo"
 runs_on = "linux"
 checks = ["lockfile", "verify", "published-npm", "published-python"]
 workflow = "ci"
-command = ["bash", ".ci/run-cached.sh"]
+command = ["ccid:run-declared-checks"]
+environment = { UV_PYTHON = "python3", UV_PYTHON_DOWNLOADS = "never" }
