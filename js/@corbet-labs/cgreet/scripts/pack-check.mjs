@@ -18,7 +18,8 @@ copyFileSync(resolve(file), join(consumer, 'package.tgz'));
 const tarball = './package.tgz';
 if (manager === 'npm') run('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', tarball], consumer);
 else if (manager === 'pnpm') run('npx', ['--yes', 'pnpm@10.15.1', 'add', '--ignore-scripts', tarball], consumer);
-else if (manager === 'yarn') run('npx', ['--yes', 'yarn@1.22.22', 'add', '--ignore-scripts', tarball], consumer);
+else if (manager === 'yarn') run('npx', ['--yes', 'yarn@1.22.22', 'add', '--ignore-scripts', tarball, // jobs of one repository run at the same time and yarn 1 does not lock its cache itself
+  ...(process.env.YARN_CACHE_FOLDER ? ['--mutex', `file:${process.env.YARN_CACHE_FOLDER}/.mutex`] : [])], consumer);
 else if (manager === 'bun') run('bun', ['add', '--ignore-scripts', tarball], consumer);
 else throw new Error(`Unknown manager ${manager}`);
 const installed = join(consumer, 'node_modules', pkg.name);
